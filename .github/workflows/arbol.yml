@@ -1,0 +1,96 @@
+name: Árbol de la Prepa
+on:
+  push:
+    branches: [main]
+    paths: [index.html, esferas.json, '.github/workflows/arbol.yml']
+  repository_dispatch:
+    types: [esfera_autorizada]
+  workflow_dispatch:
+permissions: {}
+jobs:
+  recibir:
+    if: github.event_name == 'repository_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - name: Validar y registrar una sola vez
+        shell: python
+        run: |
+          import json, os, re, subprocess, random, time, unicodedata
+          from pathlib import Path
+          raw=json.loads(Path(os.environ['GITHUB_EVENT_PATH']).read_text())['client_payload']
+          if set(raw)=={'text'}: raw=json.loads(raw['text'])
+          def validar(d):
+              if not isinstance(d,dict) or set(d)!={'alias','animal','color','accesorio'}: raise ValueError('Campos no admitidos')
+              if not all(isinstance(v,str) for v in d.values()): raise ValueError('Tipo incorrecto')
+              d={k:unicodedata.normalize('NFC',v.strip()) for k,v in d.items()}
+              if not re.fullmatch(r'[A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9][A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9 ._-]{0,9}',d['alias']): raise ValueError('Alias inválido')
+              if d['animal'] not in ["Alce","Zorro","Búho","Oso","Pingüino","Ardilla","Lobo","Conejo","Mapache","Erizo","Gato","Nutria"]: raise ValueError('Animal inválido')
+              if d['color'] not in ['verde olivo','crema','terracota','azul invierno']: raise ValueError('Color inválido')
+              if d['accesorio'] not in ['libro','cámara','taza','guitarra']: raise ValueError('Accesorio inválido')
+              return d
+          demo=raw.pop('prueba',False) is True
+          ficha=validar(raw)
+          def git(*args,check=True): return subprocess.run(['git',*args],check=check).returncode
+          def agregar(datos):
+              if ficha in datos: return False
+              datos.append(ficha)
+              return True
+          p=Path('esferas.json')
+          git('config','user.name','github-actions[bot]')
+          git('config','user.email','41898282+github-actions[bot]@users.noreply.github.com')
+          for intento in range(12):
+              git('fetch','origin','main')
+              git('reset','--hard','origin/main')
+              datos=json.loads(p.read_text()) if p.exists() else []
+              if demo:
+                  copia=[]
+                  assert agregar(copia) and not agregar(copia) and len(copia)==1
+                  print('Prueba sin publicación. Se recibió una esfera y se descartó el duplicado.')
+                  break
+              if not agregar(datos):
+                  print('Esfera existente. Se omite el duplicado.')
+                  break
+              p.write_text(json.dumps(datos,ensure_ascii=False,indent=2)+'\n')
+              git('add','esferas.json')
+              git('commit','-m','Añadir una esfera al árbol')
+              if git('push','origin','HEAD:main',check=False)==0: break
+              time.sleep(random.uniform(1,5))
+          else: raise RuntimeError('No se pudo actualizar la colección')
+  publicar:
+    needs: recibir
+    if: always() && (needs.recibir.result == 'success' || needs.recibir.result == 'skipped')
+    concurrency:
+      group: arbol-pages
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Preparar exclusivamente el árbol y las esferas
+        id: sitio
+        run: |
+          mkdir sitio
+          if [ -f index.html ]; then
+            cp index.html sitio/
+            if [ -f esferas.json ]; then cp esferas.json sitio/; else echo '[]' > sitio/esferas.json; fi
+            echo 'listo=true' >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/upload-pages-artifact@v4
+        if: steps.sitio.outputs.listo == 'true'
+        with:
+          path: sitio
+      - uses: actions/deploy-pages@v4
+        if: steps.sitio.outputs.listo == 'true'
+        id: deploy
