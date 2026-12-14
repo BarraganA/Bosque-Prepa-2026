@@ -16,5 +16,11 @@
     "alias": "RJ",
     "animal": "Lobo",
     "color": "verde olivo"
+  },
+  {
+    "accesorio": "cámara",
+    "alias": "Lalo",
+    "animal": "Lobo",
+    "color": "azul invierno"
   }
 ]
