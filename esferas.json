@@ -100,5 +100,11 @@
     "alias": "Amor",
     "animal": "Pingüino",
     "color": "crema"
+  },
+  {
+    "accesorio": "cámara",
+    "alias": "Lupita",
+    "animal": "Alce",
+    "color": "crema"
   }
 ]
