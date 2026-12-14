@@ -112,5 +112,11 @@
     "alias": "LuisEn",
     "animal": "Alce",
     "color": "terracota"
+  },
+  {
+    "accesorio": "cámara",
+    "alias": "Octavio",
+    "animal": "Lobo",
+    "color": "azul invierno"
   }
 ]
