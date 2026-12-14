@@ -4,5 +4,11 @@
     "alias": "Nandi",
     "animal": "Gato",
     "color": "verde olivo"
+  },
+  {
+    "accesorio": "libro",
+    "alias": "Sally",
+    "animal": "Búho",
+    "color": "azul invierno"
   }
 ]
