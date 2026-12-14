@@ -2,7 +2,7 @@ name: Árbol de la Prepa
 on:
   push:
     branches: [main]
-    paths: [index.html, esferas.json, '.github/workflows/arbol.yml']
+    paths: [index.html, esferas.json, '*.mp3', '.github/workflows/arbol.yml']
   repository_dispatch:
     types: [esfera_autorizada]
   workflow_dispatch:
@@ -84,6 +84,7 @@ jobs:
           mkdir sitio
           if [ -f index.html ]; then
             cp index.html sitio/
+            cp -f *.mp3 sitio/ 2>/dev/null || true
             if [ -f esferas.json ]; then cp esferas.json sitio/; else echo '[]' > sitio/esferas.json; fi
             echo 'listo=true' >> "$GITHUB_OUTPUT"
           fi
