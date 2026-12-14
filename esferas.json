@@ -58,5 +58,11 @@
     "alias": "Oso Pola",
     "animal": "Alce",
     "color": "azul invierno"
+  },
+  {
+    "accesorio": "cámara",
+    "alias": "Mich",
+    "animal": "Zorro",
+    "color": "azul invierno"
   }
 ]
