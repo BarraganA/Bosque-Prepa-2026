@@ -52,5 +52,11 @@
     "alias": "Blanquis",
     "animal": "Alce",
     "color": "terracota"
+  },
+  {
+    "accesorio": "taza",
+    "alias": "Oso Pola",
+    "animal": "Alce",
+    "color": "azul invierno"
   }
 ]
