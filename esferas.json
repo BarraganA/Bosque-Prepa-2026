@@ -46,5 +46,11 @@
     "alias": "PacoPerez",
     "animal": "Alce",
     "color": "verde olivo"
+  },
+  {
+    "accesorio": "cámara",
+    "alias": "Blanquis",
+    "animal": "Alce",
+    "color": "terracota"
   }
 ]
