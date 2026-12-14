@@ -40,5 +40,11 @@
     "alias": "Adry",
     "animal": "Pingüino",
     "color": "azul invierno"
+  },
+  {
+    "accesorio": "guitarra",
+    "alias": "PacoPerez",
+    "animal": "Alce",
+    "color": "verde olivo"
   }
 ]
