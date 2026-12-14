@@ -22,5 +22,11 @@
     "alias": "Lalo",
     "animal": "Lobo",
     "color": "azul invierno"
+  },
+  {
+    "accesorio": "cámara",
+    "alias": "Toño",
+    "animal": "Alce",
+    "color": "verde olivo"
   }
 ]
