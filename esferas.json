@@ -10,5 +10,11 @@
     "alias": "Sally",
     "animal": "Búho",
     "color": "azul invierno"
+  },
+  {
+    "accesorio": "cámara",
+    "alias": "RJ",
+    "animal": "Lobo",
+    "color": "verde olivo"
   }
 ]
