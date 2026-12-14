@@ -94,5 +94,11 @@
     "alias": "Diana",
     "animal": "Oso",
     "color": "crema"
+  },
+  {
+    "accesorio": "cámara",
+    "alias": "Amor",
+    "animal": "Pingüino",
+    "color": "crema"
   }
 ]
