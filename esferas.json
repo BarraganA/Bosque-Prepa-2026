@@ -82,5 +82,11 @@
     "alias": "Nubia",
     "animal": "Pingüino",
     "color": "azul invierno"
+  },
+  {
+    "accesorio": "cámara",
+    "alias": "MaJo",
+    "animal": "Ardilla",
+    "color": "azul invierno"
   }
 ]
