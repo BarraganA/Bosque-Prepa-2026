@@ -68,7 +68,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy1.outputs.page_url || steps.deploy2.outputs.page_url || steps.deploy3.outputs.page_url }}
     permissions:
       contents: read
       pages: write
@@ -92,6 +92,21 @@ jobs:
         if: steps.sitio.outputs.listo == 'true'
         with:
           path: sitio
+      # GitHub a veces tarda en registrar el paquete recién subido; se reintenta
       - uses: actions/deploy-pages@v4
         if: steps.sitio.outputs.listo == 'true'
-        id: deploy
+        id: deploy1
+        continue-on-error: true
+      - name: Esperar antes del segundo intento
+        if: steps.deploy1.outcome == 'failure'
+        run: sleep 15
+      - uses: actions/deploy-pages@v4
+        if: steps.deploy1.outcome == 'failure'
+        id: deploy2
+        continue-on-error: true
+      - name: Esperar antes del tercer intento
+        if: steps.deploy2.outcome == 'failure'
+        run: sleep 40
+      - uses: actions/deploy-pages@v4
+        if: steps.deploy2.outcome == 'failure'
+        id: deploy3
