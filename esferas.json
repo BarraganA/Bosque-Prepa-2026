@@ -70,5 +70,11 @@
     "alias": "KConde",
     "animal": "Ardilla",
     "color": "verde olivo"
+  },
+  {
+    "accesorio": "cámara",
+    "alias": "Mire",
+    "animal": "Alce",
+    "color": "crema"
   }
 ]
