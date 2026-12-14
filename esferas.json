@@ -118,5 +118,11 @@
     "alias": "Octavio",
     "animal": "Lobo",
     "color": "azul invierno"
+  },
+  {
+    "accesorio": "taza",
+    "alias": "Nebula",
+    "animal": "Lobo",
+    "color": "verde olivo"
   }
 ]
