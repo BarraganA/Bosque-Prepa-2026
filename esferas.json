@@ -64,5 +64,11 @@
     "alias": "Mich",
     "animal": "Zorro",
     "color": "azul invierno"
+  },
+  {
+    "accesorio": "guitarra",
+    "alias": "KConde",
+    "animal": "Ardilla",
+    "color": "verde olivo"
   }
 ]
