@@ -106,5 +106,11 @@
     "alias": "Lupita",
     "animal": "Alce",
     "color": "crema"
+  },
+  {
+    "accesorio": "cámara",
+    "alias": "LuisEn",
+    "animal": "Alce",
+    "color": "terracota"
   }
 ]
