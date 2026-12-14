@@ -76,5 +76,11 @@
     "alias": "Mire",
     "animal": "Alce",
     "color": "crema"
+  },
+  {
+    "accesorio": "cámara",
+    "alias": "Nubia",
+    "animal": "Pingüino",
+    "color": "azul invierno"
   }
 ]
