@@ -166,5 +166,11 @@
     "alias": "Rebe",
     "animal": "Gato",
     "color": "crema"
+  },
+  {
+    "accesorio": "taza",
+    "alias": "Alma",
+    "animal": "Pingüino",
+    "color": "verde olivo"
   }
 ]
