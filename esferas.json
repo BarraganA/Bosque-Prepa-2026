@@ -160,5 +160,11 @@
     "alias": "Stephy",
     "animal": "Alce",
     "color": "terracota"
+  },
+  {
+    "accesorio": "cámara",
+    "alias": "Rebe",
+    "animal": "Gato",
+    "color": "crema"
   }
 ]
