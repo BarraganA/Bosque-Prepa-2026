@@ -142,5 +142,11 @@
     "alias": "Mel",
     "animal": "Oso",
     "color": "verde olivo"
+  },
+  {
+    "accesorio": "cámara",
+    "alias": "Sandra",
+    "animal": "Ardilla",
+    "color": "terracota"
   }
 ]
