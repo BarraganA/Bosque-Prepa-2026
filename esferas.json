@@ -124,5 +124,11 @@
     "alias": "Nebula",
     "animal": "Lobo",
     "color": "verde olivo"
+  },
+  {
+    "accesorio": "libro",
+    "alias": "Javier",
+    "animal": "Oso",
+    "color": "verde olivo"
   }
 ]
