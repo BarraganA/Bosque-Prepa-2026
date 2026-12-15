@@ -178,5 +178,11 @@
     "alias": "Ef",
     "animal": "Búho",
     "color": "azul invierno"
+  },
+  {
+    "accesorio": "cámara",
+    "alias": "J",
+    "animal": "Búho",
+    "color": "terracota"
   }
 ]
