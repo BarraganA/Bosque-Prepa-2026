@@ -148,5 +148,11 @@
     "alias": "Sandra",
     "animal": "Ardilla",
     "color": "terracota"
+  },
+  {
+    "accesorio": "guitarra",
+    "alias": "Citlalli",
+    "animal": "Búho",
+    "color": "terracota"
   }
 ]
