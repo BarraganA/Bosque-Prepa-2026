@@ -172,5 +172,11 @@
     "alias": "Alma",
     "animal": "Pingüino",
     "color": "verde olivo"
+  },
+  {
+    "accesorio": "cámara",
+    "alias": "Ef",
+    "animal": "Búho",
+    "color": "azul invierno"
   }
 ]
