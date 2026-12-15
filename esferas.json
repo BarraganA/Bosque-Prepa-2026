@@ -154,5 +154,11 @@
     "alias": "Citlalli",
     "animal": "Búho",
     "color": "terracota"
+  },
+  {
+    "accesorio": "cámara",
+    "alias": "Stephy",
+    "animal": "Alce",
+    "color": "terracota"
   }
 ]
