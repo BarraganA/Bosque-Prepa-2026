@@ -184,5 +184,11 @@
     "alias": "J",
     "animal": "Búho",
     "color": "terracota"
+  },
+  {
+    "accesorio": "cámara",
+    "alias": "JLMA",
+    "animal": "Alce",
+    "color": "terracota"
   }
 ]
